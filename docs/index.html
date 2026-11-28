@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Reconcile grease trap pickup gallons with disposal tickets and track Florida's 30-day manifest delivery deadline.">
+  <title>Grease Trap Manifest Reconciler</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="Project links">
+        <a href="https://github.com/shihaowei49-cloud/grease-trap-manifest-reconciler">Source on GitHub</a>
+        <a href="./LICENSE">MIT license</a>
+      </nav>
+      <h1>Grease trap manifest reconciler</h1>
+      <p>Compare pickup and disposal gallons by route and see which completed manifests are due.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section aria-labelledby="inputs-title">
+      <h2 id="inputs-title">Route records</h2>
+      <form id="manifest-form">
+        <div class="fields controls">
+          <label>Review as of <input id="as-of" type="date" min="0001-01-01" max="9999-12-31" required></label>
+          <label>Tolerance (gal) <input id="tolerance" inputmode="decimal" pattern="[0-9]+([.][0-9])?" required></label>
+        </div>
+        <p class="hint">Use the same route ID for pickups and disposal tickets from one load or batch. Enter gallons to one decimal place.</p>
+
+        <section class="record-group" aria-labelledby="pickups-title">
+          <div class="section-bar">
+            <h3 id="pickups-title">Pickups</h3>
+            <button id="add-pickup" type="button">Add pickup</button>
+          </div>
+          <div id="pickups" class="records"></div>
+        </section>
+
+        <section class="record-group" aria-labelledby="disposals-title">
+          <div class="section-bar">
+            <h3 id="disposals-title">Disposal tickets</h3>
+            <button id="add-disposal" type="button">Add ticket</button>
+          </div>
+          <p id="delivery-help" class="hint">Enter the date the signed manifest was provided to all required recipients. Leave it blank while delivery is outstanding.</p>
+          <div id="disposals" class="records"></div>
+        </section>
+
+        <div class="actions">
+          <button class="primary" type="submit">Reconcile</button>
+          <button id="load-example" type="button">Load example</button>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">Manifest review</h2>
+      <div class="overview" id="overview" role="status" aria-atomic="true">
+        <h3 id="result-status">Ready to reconcile</h3>
+        <p id="result-counts">Enter route records to start.</p>
+      </div>
+      <div id="route-results" class="route-results"></div>
+      <noscript><p>Enable JavaScript to run the reconciler.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Florida law gives haulers 30 days after disposal to provide the signed, completed manifest to the required recipients. This tool is for planning only and does not provide legal advice. Confirm your local fats, oils and grease (FOG) ordinance and reporting requirements with the authority having jurisdiction (AHJ). <a href="https://www.leg.state.fl.us/STATUTES/index.cfm?App_mode=Display_Statute&amp;Search_String=&amp;URL=0400-0499/0403/Sections/0403.0741.html">Florida Statutes § 403.0741</a></p>
+  </footer>
+
+  <template id="pickup-template">
+    <fieldset>
+      <legend></legend>
+      <div class="fields">
+        <label>Stop / pickup ID <input name="id" maxlength="80" required></label>
+        <label>Route ID <input name="routeId" maxlength="80" required></label>
+        <label>Pickup date <input name="pickupDate" type="date" min="0001-01-01" max="9999-12-31" required></label>
+        <label>Picked up (gal) <input name="gallons" inputmode="decimal" pattern="[0-9]+([.][0-9])?" required></label>
+      </div>
+      <button class="remove" type="button">Remove pickup</button>
+    </fieldset>
+  </template>
+
+  <template id="disposal-template">
+    <fieldset>
+      <legend></legend>
+      <div class="fields">
+        <label>Ticket ID <input name="id" maxlength="80" required></label>
+        <label>Route ID <input name="routeId" maxlength="80" required></label>
+        <label>Disposal date <input name="disposalDate" type="date" min="0001-01-01" max="9999-12-31" required></label>
+        <label>Disposed (gal) <input name="gallons" inputmode="decimal" pattern="[0-9]+([.][0-9])?" required></label>
+        <label>Manifest provided <input name="providedDate" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="delivery-help"></label>
+      </div>
+      <button class="remove" type="button">Remove ticket</button>
+    </fieldset>
+  </template>
+</body>
+</html>

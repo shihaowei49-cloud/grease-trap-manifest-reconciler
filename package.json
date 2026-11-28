@@ -1,0 +1,12 @@
+{
+  "name": "grease-trap-manifest-reconciler",
+  "version": "1.0.0",
+  "description": "Exact grease waste volume reconciliation and Florida manifest deadline tracking",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src/index.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "repository": "https://github.com/shihaowei49-cloud/grease-trap-manifest-reconciler.git"
+}
